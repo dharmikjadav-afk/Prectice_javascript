@@ -1,0 +1,30 @@
+<!-- Tip Calculator: Calculate the tip amount and total bill based on user input. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tip calculator</title>
+    <script src="tip.js"></script>
+</head>
+<body>
+    <header></header>
+    <main>
+       <label for="amount">Amount</label>
+       <input type="text" id="amount" placeholder="Enter Amount" oninput="tip_calculator()" ><br><br>
+       <label for="tip">Tip</label>
+       <input type="text" id="tip" placeholder="Enter tip" oninput="tip_calculator()"><br><br>
+       
+       <h1>Bill Amount</h1>
+       <h2 id="bill_amount"></h2>
+        <h1>Tip amount</h1>
+        <h2 id="bill_tip"></h2>
+        <h1>GST Amount</h1>
+        <h2 id="gst_amount"></h2>
+        <h1>Total Bill</h1>
+        <h2 id="total_bill"></h2>
+    </main>
+    <footer></footer>
+</body>
+</html>

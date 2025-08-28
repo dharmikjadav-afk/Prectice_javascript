@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Generator</title>
+    <link rel="stylesheet" href="invoice.css" />
+    <script src="invocie.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Invoice Generator</h1>
+      <form id="invoiceForm" class="form-section">
+        <!-- Invoice Header -->
+        <div class="form-section">
+          <h2>Invoice Header</h2>
+          <div class="form-group">
+            <div>
+              <label>Invoice Number</label>
+              <input
+                type="text"
+                value="INV001"
+                placeholder="INV001"
+                id="invoice_no"
+              />
+            </div>
+            <div>
+              <label>Issue Date</label>
+              <input type="date" value="2025-08-20" id="issue_date" />
+            </div>
+            <div>
+              <label>Due Date</label>
+              <input type="date" value="2025-09-19" id="due_date" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Billed By (Seller Details) -->
+        <div class="form-section">
+          <h2>Billed By</h2>
+          <div class="form-group">
+            <div>
+              <label>Owner Name</label>
+              <input type="text" placeholder="Owner Name" id="owner_name" />
+            </div>
+            <div>
+              <label>Company Name</label>
+              <input
+                type="text"
+                placeholder="Your Business Name"
+                id="company_name"
+              />
+            </div>
+            <div>
+              <label>Email</label>
+              <input
+                type="email"
+                placeholder="email@business.com"
+                id="owner_email"
+              />
+            </div>
+            <div>
+              <label>Phone</label>
+              <input
+                type="tel"
+                placeholder="+91 123 456 7890"
+                id="owner_phone"
+              />
+            </div>
+            <div>
+              <label>Alternate Phone (Optional)</label>
+              <input
+                type="tel"
+                placeholder="+91 987 654 3210"
+                id="ownerphone_optional"
+              />
+            </div>
+            <div>
+              <label>Address</label>
+              <textarea
+                placeholder="Business Address"
+                id="owner_address"
+              ></textarea>
+            </div>
+            <div>
+              <label>GSTIN (Optional)</label>
+              <input type="text" placeholder="22AAAAA0000A1Z5" id="owner_gst" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Billed To (Client Details) -->
+        <div class="form-section">
+          <h2>Billed To</h2>
+          <div class="form-group">
+            <div>
+              <label>Client Name</label>
+              <input
+                type="text"
+                placeholder="Client Business Name"
+                id="client_name"
+              />
+            </div>
+            <div>
+              <label>Client Email</label>
+              <input
+                type="email"
+                placeholder="client@email.com"
+                id="client_email"
+              />
+            </div>
+            <div>
+              <label>Client Phone</label>
+              <input
+                type="tel"
+                placeholder="+91 123 456 7890"
+                id="client_phone"
+              />
+            </div>
+            <div>
+              <label>Alternate Client Phone (Optional)</label>
+              <input
+                type="tel"
+                placeholder="+91 987 654 3210"
+                id="clientphone_optional"
+              />
+            </div>
+            <div>
+              <label>Client Address</label>
+              <textarea placeholder="Client Address" id="client_add"></textarea>
+            </div>
+            <div>
+              <label>Client Tax ID</label>
+              <input type="text" placeholder="Client GSTIN" id="client_gst" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Details -->
+        <div class="form-section">
+          <h2>Payment Details</h2>
+          <div class="form-group">
+            <div>
+              <label>Bank Details</label>
+              <textarea
+                placeholder="Bank Name, Account Number, IFSC"
+                id="bank_detail"
+              ></textarea>
+            </div>
+            <div>
+              <label>Payment Link</label>
+              <input
+                type="url"
+                placeholder="https://payment.link"
+                id="payment_link"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Advances -->
+        <div class="form-section">
+          <h2>Payments</h2>
+          <div class="form-group">
+            <div>
+              <label>Advance/Already Paid</label>
+              <input
+                type="number"
+                step="0.01"
+                class="advance-paid"
+                placeholder="0.00"
+                id="advance"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="form-section">
+          <h2>Terms & Conditions</h2>
+          <textarea
+            placeholder="Enter payment terms, penalties, etc."
+            id="terms"
+          ></textarea>
+        </div>
+
+        <!-- Additional Notes -->
+        <div class="form-section">
+          <h2>Additional Notes</h2>
+          <textarea
+            placeholder="Special instructions or notes"
+            id="note"
+          ></textarea>
+        </div>
+
+        <!-- Product/Service Details (Table with GST and Charges) -->
+        <div class="form-section">
+          <h2>Items</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Quantity</th>
+                <th>Unit Type</th>
+                <th>Rate</th>
+                <th>Discount (%)</th>
+                <th>GST</th>
+                <th>Charges</th>
+                <th>Total</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="itemsContainer">
+              <tr class="item-row">
+                <td>
+                  <input
+                    type="text"
+                    class="item-desc"
+                    placeholder="Item/Service Name"
+                    id="item"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    min="1"
+                    class="item-qty"
+                    placeholder="1"
+                    id="item_qun"
+                  />
+                </td>
+                <td>
+                  <select class="item-unit" id="unit">
+                    <option>Unit</option>
+                    <option>Hours</option>
+                    <option>Kg</option>
+                    <option>Litre</option>
+                  </select>
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    step="0.01"
+                    class="item-rate"
+                    placeholder="1000.00"
+                    id="rate"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    step="0.01"
+                    class="item-disc"
+                    placeholder="0"
+                    id="discount"
+                  />
+                </td>
+                <td>
+                  <select class="gst-type" id="gst">
+                    <option value="none">None</option>
+                    <option value="cgst+sgst">CGST+SGST</option>
+                    <option value="igst">IGST</option>
+                  </select>
+                  <input
+                    type="number"
+                    step="0.01"
+                    class="gst-rate"
+                    placeholder="Rate (%)"
+                    id="gst_rate"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    step="0.01"
+                    class="item-charges"
+                    placeholder="0.00"
+                    id="charges"
+                  />
+                </td>
+                <td class="item-total" style="text-align: right"></td>
+                <td style="display: flex; gap: 5px">
+                  <button
+                    type="button"
+                    class="edit-item action-btn"
+                    title="Edit"
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                      ></path>
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="remove-item action-btn"
+                    title="Remove"
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5-4h4m-4 4v12m4-12v12"
+                      ></path>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <button type="button" id="add_item">Add Item</button>
+        </div>
+
+        <!-- Totals Section -->
+        <div class="form-section">
+          <h2>Totals</h2>
+          <div class="totals-container">
+            <p>
+              <strong>Subtotal (Without Tax):</strong>
+              <span id="subtotal">₹0.00</span>
+            </p>
+            <p><strong>CGST:</strong> <span id="cgst">₹0.00</span></p>
+            <p><strong>SGST:</strong> <span id="sgst">₹0.00</span></p>
+            <p><strong>IGST:</strong> <span id="igst">₹0.00</span></p>
+            <p><strong>Total Tax:</strong> <span id="totalTax">₹0.00</span></p>
+            <p>
+              <strong>Total Charges:</strong> <span id="charges">₹0.00</span>
+            </p>
+            <p>
+              <strong>Advance Paid:</strong> <span id="advancePaid">₹0.00</span>
+            </p>
+            <p>
+              <strong>Total Price (With Tax):</strong>
+              <span id="grandTotal">₹0.00</span>
+            </p>
+            <p>
+              <strong>Balance Due:</strong> <span id="balanceDue">₹0.00</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+          <button type="button" id="previewInvoice">Preview</button>
+          <button type="button" id="downloadPDF" onclick="download()">
+            Download PDF
+          </button>
+          <button type="button" id="sendEmail">Send Email</button>
+          <button type="button" id="sendWhatsApp">Send via WhatsApp</button>
+        </div>
+      </form>
+
+      <!-- Preview Section -->
+      <div id="previewSection" class="preview-section">
+        <h2>Invoice Preview</h2>
+        <div id="previewContent"></div>
+      </div>
+      
+      <!-- Summary Section -->
+      <div id="summarySection" class="summary-section">
+        <h2>Invoice sumary</h2>
+        <div id="summaryContent"></div>
+      </div>
+    </div>
+  </body>

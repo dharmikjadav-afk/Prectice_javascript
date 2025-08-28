@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <script src="todo.js"></script>
+    <link rel="stylesheet" href="todo.css" />
+  </head>
+  <body>
+    <h1>To Do List</h1>
+    <button
+        class="add-button"
+        onclick="document.querySelector('.form-container').classList.toggle('active')"
+    >
+        ADD TASK
+    </button>
+    
+    <table class="task-table">
+        <thead>
+            <tr>
+                <th>Team member</th>
+                <th>Task Description</th>
+                <th>Priority</th>
+                <th>Due date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="taskList">
+            <!-- Tasks will be added here -->
+        </tbody>
+    </table>
+
+    <div class="form-container">
+        <label>Member name:-</label>
+        <input type="text" id="memberName" />
+        <label>Task Description:-</label>
+        <input type="text" id="taskDescription" />
+        <label>Priority:-</label>
+        <select id="priority">
+            <option value="high">High Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="low">Low Priority</option>
+        </select>
+        <label>Date:-</label>
+        <input type="date" id="dueDate" />
+        <button onclick="addTask()">Add to list</button>
+        <button onclick="clearForm()">Clear</button>
+    </div>
+
+  </body>
+</html>

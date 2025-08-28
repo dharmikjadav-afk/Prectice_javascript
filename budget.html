@@ -1,0 +1,67 @@
+<!-- Simple Budget Tracker: Track income and expenses to calculate the remaining balance. -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget Tracker</title>
+    <script src="budget.js"></script>
+    <link rel="stylesheet" href="budget.css" />
+  </head>
+  <body>
+    <div class="card">
+      <header>
+        <p>Expence Tracker</p>
+      </header>
+      <main>
+        <p class="balance">YOUR BALANCE</p>
+        <p class="bala" id="balance">$00.00</p>
+        <div class="box">
+          <div class="inbox">
+            <p class="boxh">INCOME</p>
+            <p class="boxn" id="income">$00.00</p>
+          </div>
+          <div class="boxline"></div>
+          <div class="inbox">
+            <p class="boxh">EXPENCE</p>
+            <p class="boxn2" id="expense">$00.00</p>
+          </div>
+        </div>
+        <p class="history">History</p>
+        <ul id="list">
+
+        </ul>
+        <hr />
+     
+
+          <p class="form">Add new transaction</p>
+          <hr />
+          <div class="form_main">
+            <div class="form_main2">
+              <div class="form_main_1">
+                <label for="name" class="form_name">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Enter name of transaction..."
+                />
+              </div>
+              <div class="form_main_1">
+                <label for="amount" class="form_name">Amount</label>
+                <input
+                  type="number"
+                  id="amount"
+                  name="amount"
+                  placeholder="Enter amount..."
+                />
+              </div>
+            </div>
+            <button onclick="bt()">Add transaction</button>
+          </div>
+
+      </main>
+    </div>
+  </body>
+</html>
